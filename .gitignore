@@ -1,0 +1,45 @@
+# Dados privados
+server/data/db.json
+server/data/*.backup
+backups/
+*.log
+
+# Segredos e credenciais
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+secrets/
+credentials/
+
+# Dependências e ficheiros temporários
+node_modules/
+.tmp/
+temp/
+
+# Android / Gradle
+.gradle/
+**/build/
+**/.gradle/
+local.properties
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Versões antigas e cópias de segurança internas
+server/*.antes*
+server/*.backup*
+server/public/*.antes*
+server/public/*.backup*
+
+# Scripts temporários de instalação e correção
+server/atualizar-pesquisa.js
+server/corrigir-*.js
+server/finalizar-pdf.js
+server/instalar-*.js
+server/bing-teste.html

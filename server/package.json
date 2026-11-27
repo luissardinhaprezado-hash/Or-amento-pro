@@ -1,0 +1,12 @@
+{
+  "name": "orcamento-pro-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor local do ORÇAMENTO PRO",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
