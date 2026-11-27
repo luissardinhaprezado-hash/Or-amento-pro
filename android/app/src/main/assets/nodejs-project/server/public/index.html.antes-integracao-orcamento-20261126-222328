@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><title>ORÇAMENTO PRO</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><div class="mark">OP</div><div><b>ORÇAMENTO PRO</b><small>Construção civil · Portugal</small></div></div><button id="newBtn" class="primary">＋ Novo orçamento</button></header>
+<nav><button class="tab active" data-tab="create">Criar orçamento</button><button class="tab" data-tab="history">Histórico</button><button class="tab" data-tab="clients">Clientes</button><button class="tab" data-tab="catalog">Materiais e serviços</button><button class="tab" data-tab="settings">Empresa</button></nav>
+<main>
+<section id="create" class="panel">
+  <div class="intro"><span class="eyebrow">ASSISTENTE DE ORÇAMENTAÇÃO</span><h1>Transforma a descrição da obra num orçamento profissional.</h1><p>Descreve o trabalho, indica a localização e revê as quantidades e os preços antes de enviar ao cliente.</p></div>
+  <form id="quoteForm">
+    <div class="grid two"><label>Nome do cliente<input name="clientName" placeholder="Nome ou empresa"></label><label>Referência interna<input name="clientRef" placeholder="Opcional"></label></div>
+    <label>Descrição do trabalho<textarea name="description" rows="5" required placeholder="Ex.: Pintura interior de uma casa com 2 quartos, 1 casa de banho, cozinha e sala. Reparação de paredes, preparação, primário e duas demãos..."></textarea></label>
+    <div class="grid two"><label>Distrito<select name="district" id="district" required></select></label><label>Concelho<input name="concelho" required placeholder="Ex.: Amora / Seixal"></label></div>
+    <div class="grid two"><label>Área de paredes (m²)<input name="wallArea" type="number" min="0" step="0.1" placeholder="Se souberes"></label><label>Prazo estimado<input name="duration" placeholder="Ex.: 5 a 7 dias úteis"></label></div>
+    <div class="section-title">Composição do preço</div>
+    <div class="grid three"><label>Deslocação (€)<input name="travel" type="number" min="0" step=".01" value="0"></label><label>Custos indiretos (%)<input name="indirectPct" type="number" min="0" step=".5" value="5"></label><label>Imprevistos (%)<input name="contingencyPct" type="number" min="0" step=".5" value="5"></label><label>Margem (%)<input name="marginPct" type="number" min="0" step=".5" value="20"></label><label>IVA (%)<select name="vatPct"><option value="23">23%</option><option value="6">6% — confirmar elegibilidade</option><option value="13">13% — confirmar elegibilidade</option><option value="0">0% — confirmar enquadramento</option></select></label><label>Validade<input name="validity" value="15 dias"></label></div>
+    <label>Condições de pagamento<textarea name="paymentTerms" rows="2" placeholder="Ex.: 30% na adjudicação, 40% a meio e 30% na conclusão."></textarea></label>
+    <label>Pressupostos e exclusões<textarea name="assumptions" rows="3" placeholder="Ex.: reparações profundas, humidades ativas e trabalhos não visíveis serão objeto de avaliação adicional."></textarea></label>
+    <button class="primary wide" type="submit" id="generate">Pesquisar e gerar orçamento</button><p class="hint">A pesquisa online depende da configuração de uma chave API. Todos os valores devem ser revistos antes de apresentar a proposta.</p>
+  </form>
+  <div id="result" class="result hidden"></div>
+</section>
+<section id="history" class="panel hidden"><div class="section-title">Orçamentos guardados</div><div id="historyList"></div></section>
+
+<section id="clients" class="panel hidden">
+  <div class="intro"><span class="eyebrow">GESTÃO DE CLIENTES</span><h1>Clientes</h1><p>Guarda os dados dos teus clientes para reutilizá-los nos orçamentos.</p></div>
+  <form id="clientForm">
+    <input type="hidden" name="id">
+    <div class="grid two">
+      <label>Nome do cliente *<input name="name" required></label>
+      <label>Empresa<input name="company"></label>
+      <label>NIF<input name="nif"></label>
+      <label>Telefone<input name="phone" type="tel"></label>
+      <label>Email<input name="email" type="email"></label>
+      <label>Código postal<input name="postalCode"></label>
+    </div>
+    <label>Morada<input name="address"></label>
+    <label>Notas<textarea name="notes" rows="2"></textarea></label>
+    <div class="actions"><button class="primary" type="submit" id="saveClient">Guardar cliente</button><button class="secondary" type="button" id="cancelClient">Limpar</button></div>
+  </form>
+  <div class="section-title">Clientes guardados</div>
+  <div id="clientList"><p class="hint">A carregar clientes...</p></div>
+</section>
+<section id="catalog" class="panel hidden">
+  <div class="intro"><span class="eyebrow">BASE DE PREÇOS</span><h1>Materiais e serviços</h1><p>Constrói o teu catálogo de materiais, mão de obra e serviços com preços unitários.</p></div>
+  <form id="catalogForm">
+    <input type="hidden" name="id">
+    <div class="grid two">
+      <label>Nome do artigo *<input name="name" required></label>
+      <label>Categoria<input name="category" placeholder="Ex.: Pintura, alvenaria"></label>
+      <label>Unidade<input name="unit" placeholder="m², m³, hora, un."></label>
+      <label>Preço unitário (€)<input name="unitPrice" type="number" min="0" step="0.01" required></label>
+      <label>Tipo<select name="kind"><option value="material">Material</option><option value="labor">Mão de obra</option><option value="service">Serviço</option></select></label>
+      <label>Fornecedor<input name="supplier"></label>
+    </div>
+    <label>Origem do preço / observações<input name="source" placeholder="Ex.: Preço de fornecedor, atualizado em..."></label>
+    <div class="actions"><button class="primary" type="submit" id="saveCatalog">Guardar artigo</button><button class="secondary" type="button" id="cancelCatalog">Limpar</button></div>
+  </form>
+  <div class="section-title">Artigos guardados</div>
+  <div id="catalogList"><p class="hint">A carregar catálogo...</p></div>
+</section>
+
+<section id="settings" class="panel hidden"><div class="intro"><span class="eyebrow">IDENTIDADE PROFISSIONAL</span><h1>Dados da empresa</h1><p>Estes dados serão associados aos orçamentos futuros.</p></div><form id="settingsForm"><label>Nome da empresa<input name="companyName"></label><div class="grid two"><label>NIF<input name="nif"></label><label>Telefone<input name="phone"></label></div><label>Email<input name="email" type="email"></label><label>Morada<input name="address"></label><button class="primary">Guardar dados</button></form></section>
+</main><footer>ORÇAMENTO PRO · Os preços pesquisados são referências indicativas e exigem validação.</footer><script src="/app.js"></script></body></html>

@@ -4,7 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT || 8787);
-const DATA = path.join(__dirname, 'data');
+const DATA = process.env.ORCAMENTO_DATA_DIR || path.join(__dirname, 'data');
 const DB = path.join(DATA, 'db.json');
 const PUBLIC = path.join(__dirname, 'public');
 fs.mkdirSync(DATA, { recursive: true });
